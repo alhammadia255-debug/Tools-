@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصمتك المالية</title>
+<meta name="claude:search" content="اختبار تفاعلي باللغة العربية من عشرة أسئلة عن التصرف مع المال، يطلع للشخص نمطه المالي من ثمانية أنماط مع نسب بصمته ونقطة قوته ونقطة عماه وثلاث خطوات تناسبه. تصميم رملي وزيتوني حديث، يشبه اختبارات الشخصية المالية ويعطي بطاقة نتيجة جاهزة للتصوير والمشاركة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d4,#191c12);--card:light-dark(#f8f2e6,#23281a);--ink:light-dark(#262b19,#efe6d4);--soft:light-dark(#5d6448,#b9b39c);--ol:light-dark(#4f5b32,#a9b67d);--olbg:light-dark(#4f5b32,#3b4526);--gold:light-dark(#a87a26,#d9ad5b);--line:light-dark(#d9cdb5,#3a4029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;min-height:48px;border-radius:14px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+.hand{color:var(--soft);font-size:14px;text-align:center;direction:ltr}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.fp{width:min(68vw,300px);margin:0 auto;display:block}
+.fp path{fill:none;stroke:var(--ol);stroke-width:5;stroke-linecap:round}
+.fp .g{stroke:var(--gold)}
+#start h1{font-size:clamp(38px,9vw,52px);color:var(--ol)}
+#start p{margin:0;color:var(--soft);max-width:30em;margin-inline:auto}
+.go{background:var(--olbg);color:#f8f2e6;font-size:18px;font-weight:600;padding:0 34px;align-self:center}
+.meta{display:flex;justify-content:center;gap:18px;color:var(--soft);font-size:14px;flex-wrap:wrap}
+</style>
+<section id="start" class="wrap">
+  <svg class="fp" viewBox="0 0 200 220" aria-hidden="true">
+    <path d="M100 20c-44 0-78 34-78 80"/>
+    <path class="g" d="M100 20c44 0 78 34 78 80v20"/>
+    <path d="M100 40c-33 0-58 26-58 60v30"/>
+    <path d="M100 40c33 0 58 26 58 60v40c0 14-4 28-10 40"/>
+    <path d="M62 100c0-22 17-40 38-40s38 18 38 40v30"/>
+    <path class="g" d="M138 150c-3 20-10 36-20 48"/>
+    <path d="M82 100c0-11 8-20 18-20s18 9 18 20v40c0 22-6 40-16 56"/>
+    <path d="M62 120v20c0 18-6 34-16 46"/>
+    <path d="M100 100v44c0 20-5 38-14 52"/>
+    <path d="M42 140c0 12-3 24-8 34"/>
+  </svg>
+  <h1>بصمتك المالية</h1>
+  <p>عشر أسئلة عن تصرفاتك مع الفلوس، بدون أي أرقام. في النهاية تعرف نمطك، ونقطة قوتك، والشي اللي ما تشوفه في نفسك.</p>
+  <button class="go" id="begin">ابدأ الاختبار</button>
+  <div class="meta"><span>دقيقتين</span><span>بدون تسجيل</span><span>ما نحفظ أي إجابة</span></div>
+  <div class="hand">@Amralhammadi</div>
+</section>
+
+<style>
+#quiz{min-height:100svh;display:flex;flex-direction:column;gap:20px;padding-top:32px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ol);border-radius:8px;transition:width .35s}
+.count{color:var(--soft);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.count button{min-height:40px;background:none;color:var(--soft);padding:0 6px}
+#q{font-size:clamp(24px,6vw,32px)}
+#opts{display:grid;gap:12px}
+#opts button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);text-align:start;padding:14px 18px;font-size:17px;transition:border-color .15s,transform .15s}
+#opts button:hover{border-color:var(--ol)}
+#opts button:active{transform:scale(.98)}
+</style>
+<section id="quiz" class="wrap hide">
+  <div class="count"><span id="num"></span><button id="back">رجوع</button></div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <h2 id="q"></h2>
+  <div id="opts"></div>
+</section>
+
+<style>
+#result{padding-top:28px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;overflow:hidden}
+.top{background:var(--olbg);color:#f8f2e6;padding:26px 22px 24px;position:relative}
+.top small{opacity:.8;font-size:14px}
+.top h2{font-size:clamp(40px,11vw,54px);margin:6px 0 8px}
+.top p{margin:0;font-size:18px;opacity:.92}
+.top svg{position:absolute;inset-inline-start:18px;top:20px;width:74px;opacity:.35}
+.top svg path{fill:none;stroke:#efe6d4;stroke-width:6;stroke-linecap:round}
+.body{padding:22px;display:grid;gap:22px}
+.body h3{font-size:15px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pair div{border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.pair .bl{border-color:var(--gold)}
+.pair .bl h3{color:var(--gold)}
+.pair p{margin:0;font-size:16px}
+@media(max-width:480px){.pair{grid-template-columns:1fr}}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row .t{height:12px;background:var(--line);border-radius:12px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ol);border-radius:12px}
+.row:first-child .t i{background:var(--gold)}
+.row b{text-align:end;font-weight:600}
+ol{margin:0;padding-inline-start:1.3em;display:grid;gap:8px}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--line);padding:14px 22px;color:var(--soft);font-size:14px}
+.again{margin:26px 0 0;text-align:center;color:var(--soft);font-size:15px}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.acts button{background:var(--olbg);color:#f8f2e6;font-weight:600}
+.acts .ghost{background:none;color:var(--ol);border:1.5px solid var(--ol)}
+.tip{text-align:center;color:var(--soft);font-size:14px;margin-top:12px}
+</style>
+<section id="result" class="wrap hide">
+  <div class="card" id="card">
+    <div class="top">
+      <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 20c-44 0-78 34-78 80"/><path d="M100 20c44 0 78 34 78 80v20"/><path d="M62 100c0-22 17-40 38-40s38 18 38 40v30"/><path d="M82 100c0-11 8-20 18-20s18 9 18 20v40c0 22-6 40-16 56"/></svg>
+      <small>بصمتك المالية</small>
+      <h2 id="rName"></h2>
+      <p id="rTag"></p>
+    </div>
+    <div class="body">
+      <p id="rDesc" style="margin:0"></p>
+      <div class="pair">
+        <div><h3>نقطة قوتك</h3><p id="rStr"></p></div>
+        <div class="bl"><h3>النقطة اللي ما تشوفها</h3><p id="rBl"></p></div>
+      </div>
+      <div><h3>تركيبة بصمتك</h3><div class="rows" id="rRows"></div></div>
+      <div><h3>ثلاث خطوات تناسب نمطك</h3><ol id="rSteps"></ol></div>
+    </div>
+    <div class="foot"><span id="rDate"></span><span dir="ltr">@Amralhammadi</span></div>
+  </div>
+  <p class="tip">صوّر البطاقة وشاركها، وخل ربعك يكتشفون بصمتهم</p>
+  <div class="acts">
+    <button id="copy">انسخ نص المشاركة</button>
+    <button class="ghost" id="redo">أعد الاختبار</button>
+  </div>
+  <p class="again">البصمة المالية تتغير مع تصرفاتك. أعد الاختبار بعد ثلاث شهور، وشوف إذا تغيرت بصمتك.</p>
+</section>
+
+<script>
+{
+const T={
+b:{n:'الباني',tag:'تبني بهدوء، طوبة طوبة',d:'تخطط للبعيد، وتوفّر قبل لا تصرف، وعندك صورة واضحة وين تبي توصل.',s:'الانضباط والنفس الطويل. أغلب الناس يبدون، وأنت تكمّل.',bl:'ممكن تحرم نفسك وأهلك من متعة اليوم عشان بكرة. والتوازن جزء من الخطة، مو خروج عنها.',st:['خصص بند صغير ثابت للاستمتاع، واصرفه بدون إحساس بالذنب.','راجع أهدافك مرة في السنة، وتأكد إنها للحين تعني لك شي.','علّم أحد من أهلك أو عيالك طريقتك، فالبناء يكمل بعدك.']},
+k:{n:'الكريم',tag:'يدك مفتوحة، وقلبك أوسع',d:'الفلوس عندك وسيلة لإسعاد اللي حولك، وأول من يفزع لأهله وربعه.',s:'الكرم وصلة الرحم، وهذي بركة ما تنحسب بالأرقام.',bl:'تعطي الكل قبل نفسك، ويوم تحتاج أنت، ما تلقى احتياط يسندك.',st:['حدد مبلغ واضح للعطاء كل شهر، عشان يكون كرمك مستمر مو متعب.','اكتب أي سلفة تعطيها، فالكتابة تحفظ الحق وتحفظ العلاقة.','ابنِ لنفسك احتياط ثابت قبل لا توسّع العطاء.']},
+h:{n:'الحارس',tag:'فلوسك في أمان، بس نايمة',d:'الأمان عندك أهم من أي ربح، وما تتحرك إلا وأنت متأكد.',s:'ما تنجر للمخاطر ولا للإغراءات، وما أحد يضحك عليك بفرصة وهمية.',bl:'الفلوس اللي ما تتحرك تخسر قيمتها مع الوقت، والخوف الزايد يضيّع عليك فرص حلال.',st:['افصل احتياط الطوارئ عن باقي مدخراتك، عشان تعرف وش اللي تقدر تحركه.','تعلّم طريقة حلال وحدة تفهمها زين لتنمية المال.','ابدأ بمبلغ صغير تقدر تتحمل تجربته، وكبّر مع الفهم.']},
+m:{n:'المؤجِّل',tag:'تعرف الصح، بس بكرة',d:'عندك وعي، وتعرف وش المفروض تسوي، بس القرار دايماً يتأجل للشهر الجاي.',s:'واعي وفاهم، ونص الطريق تقطعه في راسك.',bl:'التأجيل أغلى شي في المال، لأن الوقت الوحيد اللي ما يرجع.',st:['سوّ خطوة وحدة اليوم، مهما كانت صغيرة.','خل التوفير يصير تلقائي يوم الراتب، عشان ما تحتاج تقرر كل شهر.','حط موعد ثابت كل شهر لفلوسك، مثل أي موعد ما تفوّته.']},
+s:{n:'المستمتع',tag:'تعيش يومك كأنه عيد',d:'تعرف تستانس بتعبك، والفلوس عندك للحياة، مو للخزنة.',s:'ما تعيش بقلق، وتعرف قيمة اللحظة.',bl:'ما عندك احتياط، وأي ظرف مفاجئ يقلب شهرك.',st:['ادفع لنفسك أول: اقتطع جزء يوم الراتب قبل أي صرف.','قبل أي شرية كبيرة، انتظر 48 ساعة. إذا للحين تبيها، خذها.','خصص صندوق للمتعة، عشان تستمتع بدون ما تمس الأساسيات.']},
+g:{n:'المغامر',tag:'عينك على الفرصة الجاية',d:'جريء، وتحب تكبّر فلوسك، وما ترضى تخليها واقفة.',s:'تشوف فرص غيرك ما يشوفها، وعندك الجرأة تتحرك.',bl:'الحماس يسبق الدراسة، والفرصة "الأكيدة" من الربع ممكن تكلفك كثير.',st:['لا تدخل في شي ما تقدر تشرحه في دقيقة.','تأكد إن الجهة مرخصة وإن المعاملة حلال، قبل أي درهم.','حدد سقف للمخاطرة، ولا تتعداه مهما كان الإغراء.']},
+a:{n:'المحاسب',tag:'كل درهم له مكان',d:'تعرف وين تروح فلوسك بالتفصيل، والأرقام عندك واضحة.',s:'وضوح كامل وسيطرة. ما في شي يفاجئك آخر الشهر.',bl:'ممكن تعيش في الحسابات وتقلق من كل مصروف، أو تحسب كثير وتتحرك قليل.',st:['حوّل أرقامك لقرار واحد واضح كل شهر.','خفف المراقبة اليومية، وخلها مراجعة أسبوعية.','استخدم وضوحك لهدف كبير، بمبلغ وتاريخ.']},
+f:{n:'العفوي',tag:'الفلوس تجي وتروح',d:'مرن ومرتاح، وما تخلي الفلوس تتحكم في مزاجك.',s:'ما تتوتر، وتتأقلم مع أي ظرف.',bl:'ما تدري وين تروح فلوسك، وآخر الشهر دايماً يفاجئك.',st:['تتبّع مصاريفك أسبوعين بس، بدون ما تحكم على نفسك.','قسّم راتبك لثلاث جيوب: أساسيات، ومتعة، وتوفير.','اختر هدف واحد بسيط، وابدأ فيه هالشهر.']}
+};
+const Q=[
+['نزل الراتب، أول شي تسويه؟',[['أحوّل جزء للتوفير قبل أي شي','b'],['أسدد الالتزامات وأحسب الباقي','a'],['أطلّع حق البيت والأهل أول','k'],['ما أفكر، أصرف عادي وأشوف آخر الشهر','f']]],
+['جاتك مكافأة ما كنت متوقعها؟',[['سفرة أو شي أبيه من زمان','s'],['أخليها في الحساب للطوارئ','h'],['أدور فرصة أكبّرها فيها','g'],['بقرر بعدين... وبعدين تروح','m']]],
+['ربعك يخططون سفرة، وأنت مب مخطط لها؟',[['أروح، الحياة مرة وحدة','s'],['أشوف الميزانية أول وبعدين أقرر','a'],['أعتذر، عندي أولويات ثانية','b'],['أروح، وأدفع عن اللي ما يقدر','k']]],
+['لو سألتك الحين: كم صرفت الشهر اللي طاف؟',[['أعرف بالدرهم','a'],['أعرف تقريباً','b'],['ما عندي أي فكرة','f'],['ما أبي أعرف','m']]],
+['واحد قريب منك طلب سلفة؟',[['أعطيه على طول، ما أقدر أرد أحد','k'],['أعطيه إذا ما تأثر احتياطي','h'],['أعطيه وأكتبها','a'],['أعطيه وأنسى إني عطيته','f']]],
+['ربعك قالوا لك عن فرصة "أكيدة"؟',[['أدخل قبل لا تروح علي','g'],['أبتعد، اللي في يدي أضمن','h'],['أدرسها زين قبل لا أقرر','b'],['أقول بدرسها... وما أدرسها','m']]],
+['وش أكثر شي يقلقك؟',[['إني أخسر اللي عندي','h'],['إني أفوّت فرصة','g'],['إني أتعب طول عمري وما أستانس','s'],['إن أهلي يحتاجوني وما أقدر','k']]],
+['عندك هدف مالي مكتوب؟',[['أي، بمبلغ وتاريخ','b'],['في بالي، بس مو مكتوب','m'],['لا، أعيش يومي','s'],['عندي أهداف كثيرة وأغيّرها','g']]],
+['جات التخفيضات الكبيرة؟',[['أشتري أشياء ما خططت لها','f'],['عندي قائمة جاهزة من قبل','a'],['ما أشتري، أخاف أصرف','h'],['أشتري هدايا للأهل والربع','k']]],
+['لو صحيت بكرة وعندك مليون، أول قرار؟',[['مشروع أو استثمار','g'],['بيت أو أرض للعيال','b'],['أوزّع على الأهل وأتصدق','k'],['أحتار وأأجّل القرار','m']]]
+];
+const ORDER='bkhmsgaf';
+const $=i=>document.getElementById(i);
+let st={v:'start',a:[]};
+const show=v=>{st.v=v;for(const s of['start','quiz','result'])$(s).classList.toggle('hide',s!==v);scrollTo(0,0);save()};
+const save=()=>window.claude?.hot?.snapshot?.(()=>st);
+function drawQ(){
+  const i=st.a.length;
+  if(i>=Q.length){drawR();return}
+  $('num').textContent='السؤال '+(i+1)+' من '+Q.length;
+  $('back').style.visibility=i?'visible':'hidden';
+  $('prog').style.width=(i/Q.length*100)+'%';
+  $('q').textContent=Q[i][0];
+  $('opts').innerHTML=Q[i][1].map((o,j)=>'<button data-j="'+j+'">'+o[0]+'</button>').join('');
+}
+function score(){
+  const c={};for(const k of ORDER)c[k]=0;
+  st.a.forEach((j,i)=>c[Q[i][1][j][1]]++);
+  return ORDER.split('').map(k=>[k,c[k]]).sort((x,y)=>y[1]-x[1]||ORDER.indexOf(x[0])-ORDER.indexOf(y[0]));
+}
+function drawR(){
+  const r=score(),t=T[r[0][0]];
+  $('rName').textContent=t.n;$('rTag').textContent=t.tag;$('rDesc').textContent=t.d;
+  $('rStr').textContent=t.s;$('rBl').textContent=t.bl;
+  $('rSteps').innerHTML=t.st.map(x=>'<li>'+x+'</li>').join('');
+  $('rRows').innerHTML=r.filter(x=>x[1]).slice(0,4).map(([k,n])=>{const p=Math.round(n/Q.length*100);return '<div class="row"><span>'+T[k].n+'</span><div class="t"><i style="width:'+p+'%"></i></div><b>'+p+'٪</b></div>'}).join('');
+  $('rDate').textContent=new Date().toLocaleDateString('ar-AE',{year:'numeric',month:'long',day:'numeric'});
+  show('result');
+}
+$('begin').onclick=()=>{st.a=[];show('quiz');drawQ()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.a.push(+b.dataset.j);save();drawQ()};
+$('back').onclick=()=>{st.a.pop();save();drawQ()};
+$('redo').onclick=()=>{st.a=[];show('start')};
+$('copy').onclick=async()=>{
+  const t=T[score()[0][0]].n;
+  const txt='طلعت بصمتي المالية: «'+t+'». اكتشف بصمتك من اختبار @Amralhammadi';
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='تم النسخ'}catch{$('copy').textContent='ما قدرت أنسخ'}
+  setTimeout(()=>$('copy').textContent='انسخ نص المشاركة',2000);
+};
+const start=d=>{if(d&&Array.isArray(d.a)){st=d;if(st.v==='quiz'){show('quiz');drawQ()}else if(st.v==='result'&&st.a.length>=Q.length)drawR()}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
